@@ -1138,12 +1138,11 @@ class PathActions {
         const item = segList.getItem(len)
         if (item.pathSegType === 1) {
           const prev = segList.getItem(len - 1)
-          const nprev = segList.getItem(len - 2)
           if (prev.pathSegType === 2) {
             remItems(len - 1, 2)
             cleanup()
             break
-          } else if (nprev.pathSegType === 2) {
+          } else if (segList.getItem(len - 2).pathSegType === 2) {
             remItems(len - 2, 3)
             cleanup()
             break

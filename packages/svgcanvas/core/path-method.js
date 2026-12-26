@@ -999,8 +999,10 @@ export class Path {
       // 'this' is the segment here
       this.show(y)
     })
-    if (y) {
-      this.selectPt(this.first_seg.index)
+    // A point (M 5,5 z) has no nodes
+    const first = this.first_seg ?? this.segs.find(seg => seg.ptgrip)
+    if (y && first) {
+      this.selectPt(first.index)
     }
     return this
   }
